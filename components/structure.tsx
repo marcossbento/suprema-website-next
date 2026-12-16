@@ -3,7 +3,7 @@
 import React, { useCallback } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { ChevronRight, ChevronLeft, Medal, CheckCircle2 } from 'lucide-react';
 import { structureSlides } from '@/lib/data';
 import Image from 'next/image';
@@ -32,7 +32,7 @@ export const NossaEstrutura = () => {
         }
     };
 
-    const itemVariants = {
+    const itemVariants: Variants = {
         hidden: { opacity: 0, y: 30 },
         visible: {
             opacity: 1,
@@ -45,7 +45,7 @@ export const NossaEstrutura = () => {
         }
     };
 
-    const carouselVariants = {
+    const carouselVariants: Variants = {
         hidden: { opacity: 0, x: 50 },
         visible: {
             opacity: 1,

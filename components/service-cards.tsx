@@ -1,6 +1,6 @@
 "use client"
 import React from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation, type Variants } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Link from "next/link";
 import { services } from "@/lib/data";
@@ -19,7 +19,7 @@ interface Service {
     slug: string;
 }
 
-const cardVariants = {
+const cardVariants: Variants = {
     hidden: {
         opacity: 0,
         y: 50,

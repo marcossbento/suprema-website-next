@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import CountUp from 'react-countup';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,7 +32,7 @@ export default function WhyChooseUs() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,

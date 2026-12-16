@@ -24,9 +24,6 @@ export default function LPForm() {
 
         const formData = new FormData(currentForm)
 
-        // Debug log
-        console.log('Form Values:', Object.fromEntries(formData.entries()))
-
         try {
             const response = await fetch('/send_email.php', {
                 method: 'POST',

@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 import { CheckCircle, Users, Award, Zap, ArrowRight, ShieldCheck } from "lucide-react";
@@ -12,7 +12,7 @@ import Footer from "@/components/footer-sup";
 import { Header } from "@/components/header-sup";
 
 // Animation variants
-const fadeInUp = {
+const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };

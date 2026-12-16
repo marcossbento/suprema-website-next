@@ -330,7 +330,7 @@ export const Header = () => {
                       <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/25 to-transparent z-0" />
                     </Button>
                   </Link>
-                  <Link href="https://portal.mylimsweb.cloud/Login" target="_blank">
+                  <Link href="https://portal.mylimsweb.cloud/Login" target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" className="w-full py-6 rounded-full border-2 border-primary text-primary font-bold text-lg hover:bg-primary hover:text-white transition-all relative overflow-hidden group">
                       <span className="relative z-10">Área do Cliente</span>
                       <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/25 to-transparent z-0" />

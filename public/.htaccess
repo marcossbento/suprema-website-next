@@ -1,11 +1,49 @@
 # ==========================================
 # Suprema Analítica - Apache .htaccess
-# Cache Policy & Performance Optimizations
+# Cache Policy, Performance & Security
 # ==========================================
 
-# Enable mod_rewrite
-Options -MultiViews
-RewriteEngine On
+# Desabilita listagem de diretórios e MultiViews
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forçar HTTPS (compatível com proxy reverso / Cloudflare)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Bloquear acesso HTTP à pasta vendor/ (usada internamente pelo PHP)
+  RewriteRule ^vendor(/|$) - [F,L]
+
+  # Bloquear arquivos e diretórios ocultos (.env, .git, .htaccess, etc.), preservando .well-known (SSL)
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+</IfModule>
+
+# ==========================================
+# PROTEÇÃO DE ARQUIVOS SENSÍVEIS
+# ==========================================
+
+<FilesMatch "^(config\.php(\.example)?|composer\.(json|lock)|package(-lock)?\.json|\.env(\..*)?)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(bak|backup|old|orig|save|swp|sql|log|ini|sh|zip)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
 
 # ==========================================
 # CACHE-CONTROL HEADERS
@@ -34,9 +72,10 @@ RewriteEngine On
     Header set Cache-Control "public, max-age=3600, stale-while-revalidate=300"
   </FilesMatch>
 
-  # Prioridade: assets com hash já foram cobertos acima. A regra FilesMatch mais
-  # específica (com hash) prevalece porque o Apache para nas <FilesMatch> que
-  # fazem match. Garantimos a ordem correta com um bloco dedicado abaixo.
+  # PHP nunca deve ser cacheado
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
 
 </IfModule>
 
@@ -76,10 +115,15 @@ RewriteEngine On
 </IfModule>
 
 # ==========================================
-# SEGURANÇA BÁSICA
+# HEADERS DE SEGURANÇA HTTP
 # ==========================================
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://snap.licdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.br https://www.facebook.com https://connect.facebook.net https://px.ads.linkedin.com https://*.linkedin.com; frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
 </IfModule>

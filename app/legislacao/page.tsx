@@ -25,17 +25,17 @@ const legislations = [
     {
         id: 4,
         title: "Resolução CONAMA N° 430/2011",
-        link: "http://conama.mma.gov.br/",
+        link: "https://conama.mma.gov.br/",
     },
     {
         id: 5,
         title: "Resolução CONAMA N° 357/2005",
-        link: "http://conama.mma.gov.br/",
+        link: "https://conama.mma.gov.br/",
     },
     {
         id: 6,
         title: "Resolução CONAMA N° 396/2008",
-        link: "http://conama.mma.gov.br/",
+        link: "https://conama.mma.gov.br/",
     },
 ]
 

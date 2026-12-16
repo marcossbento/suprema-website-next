@@ -256,6 +256,7 @@ export default function LandingPage() {
                             <a
                                 href="https://api.whatsapp.com/send?phone=5516991466550"
                                 target="_blank"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 text-greenSup font-bold hover:text-greenSup/80 transition-colors text-lg"
                             >
                                 Fale com nossa equipe no WhatsApp

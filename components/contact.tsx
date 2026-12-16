@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { Phone, Mail, Clock, ExternalLink, MapPin, Check, Copy } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import Link from 'next/link';
@@ -37,8 +37,8 @@ const checkBusinessHours = (): 'open' | 'lunch' | 'closed' => {
   const minute = now.getMinutes();
   const currentTime = hour * 60 + minute;
 
-  // Horário: Seg-Sex, 07:40 às 18:00, com almoço das 11:30 às 13:00
-  const openTime   = 7 * 60 + 40;  // 07:40
+  // Horário: Seg-Sex, 08:00 às 18:00, com almoço das 11:30 às 13:00
+  const openTime   = 8 * 60;       // 08:00
   const lunchStart = 11 * 60 + 30; // 11:30
   const lunchEnd   = 13 * 60;      // 13:00
   const closeTime  = 18 * 60;      // 18:00
@@ -148,6 +148,7 @@ const ContactCard = ({ data, index }: { data: ContactCardData, index: number }) 
         <Link
           href={action.href}
           target={action.openInNewTab ? "_blank" : undefined}
+          rel={action.openInNewTab ? "noopener noreferrer" : undefined}
           className={`mt-8 w-full py-4 px-6 rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-2 group/btn border
             ${action.isPrimary
               ? 'bg-greenSup text-white hover:bg-green-600 border-greenSup hover:border-green-600 shadow-lg shadow-greenSup/25 hover:shadow-greenSup/40 text-lg'
@@ -174,7 +175,7 @@ export default function ContactSection() {
     return () => clearInterval(interval);
   }, []);
 
-  const titleVariants = {
+  const titleVariants: Variants = {
     hidden: { y: 50, opacity: 0, filter: "blur(4px)" },
     visible: {
       y: 0, opacity: 1, filter: "blur(0px)",
@@ -221,7 +222,7 @@ export default function ContactSection() {
       title: "Horário de Funcionamento",
       items: [
         { prefix: "Segunda a Sexta", text: "" },
-        { prefix: "", text: "07:40 às 11:30" },
+        { prefix: "", text: "08:00 às 11:30" },
         { prefix: "", text: "13:00 às 18:00" }
       ],
       action: {
